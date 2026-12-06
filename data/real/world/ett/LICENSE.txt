@@ -1,0 +1,7 @@
+Creative Commons Attribution-NoDerivatives 4.0 International (CC BY-ND 4.0)
+
+The upstream ETDataset repository declares this license for its dataset files.
+Canonical license text: https://creativecommons.org/licenses/by-nd/4.0/legalcode
+Upstream repository: https://github.com/zhouhaoyi/ETDataset
+
+The ETTh1.csv file in this repository is redistributed unchanged. No modifications have been made to the raw data.
