@@ -1,0 +1,1 @@
+{"dataset":"petromind360_water_demo_v1","data_mode":"synthetic_demo","records":[{"timestamp":"2026-01-01T00:00:00Z","site_id":"DEMO-SITE-A","intake_m3_h":520,"process_use_m3_h":310,"recycle_m3_h":365,"effluent_m3_h":155,"cod_in_mg_l":680,"cod_out_mg_l":72,"tss_out_mg_l":24,"ph":7.3}]}
