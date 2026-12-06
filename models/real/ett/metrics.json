@@ -1,0 +1,44 @@
+{
+  "dataset": "ETTh1",
+  "source": "https://github.com/zhouhaoyi/ETDataset",
+  "license": "CC BY-ND 4.0; raw dataset redistributed unchanged",
+  "task": "next-hour transformer oil-temperature forecasting",
+  "target": "OT",
+  "features": [
+    "HUFL",
+    "HULL",
+    "MUFL",
+    "MULL",
+    "LUFL",
+    "LULL",
+    "OT_now",
+    "OT_lag_1",
+    "OT_lag_24",
+    "OT_lag_168",
+    "hour",
+    "day_of_week",
+    "month"
+  ],
+  "split": {
+    "train": 12075,
+    "validation": 2588,
+    "test": 2588,
+    "method": "chronological; no random shuffling"
+  },
+  "model": "HistGradientBoostingRegressor",
+  "test": {
+    "mae": 0.4362116388161293,
+    "rmse": 0.6460176649229592,
+    "r2": 0.948118848280352
+  },
+  "persistence_baseline": {
+    "mae": 0.4440707082311742,
+    "rmse": 0.6584791907288375
+  },
+  "relative_mae_improvement_percent": 1.7695,
+  "training_run": "https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47648016802",
+  "artifact_name": "petromind360-ett-real-data-model",
+  "artifact_retention_days": 90,
+  "trained_at_utc": "2026-12-06T12:13:39Z",
+  "warning": "Transfer benchmark only. Not a petrochemical asset model and not site-calibrated. MAE improvement over persistence is modest."
+}
