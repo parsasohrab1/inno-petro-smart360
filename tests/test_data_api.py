@@ -20,3 +20,14 @@ def test_ml_status_discloses_transfer_only_limitations():
     payload = response.json()
     assert payload["site_calibrated"] is False
     assert payload["data_class"] == "real_observed_public_transfer_benchmark"
+
+def test_iran_petrochemical_effluent_is_in_catalog_and_file_is_present():
+    from pathlib import Path
+    root = Path(__file__).resolve().parents[1]
+    response = client.get("/api/data/catalog")
+    assert response.status_code == 200
+    record = next(item for item in response.json()["datasets"]
+                  if item["id"] == "iran_petrochemical_effluent_2018")
+    assert record["status"] == "downloaded_published_summary"
+    assert record["data_class"] == "real_observed_public_published_summary"
+    assert (root / record["path"]).is_file()
