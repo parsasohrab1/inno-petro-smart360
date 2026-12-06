@@ -1,0 +1,34 @@
+{
+  "dataset": "World Bank Iran public indicators",
+  "retrieved_utc": "2026-12-06T12:14:47Z",
+  "total_rows": 162,
+  "indicators": {
+    "ER.H2O.FWTL.K3": {
+      "rows": 48,
+      "year_start": 1975,
+      "year_end": 2022,
+      "distinct_values": 30,
+      "quality_flags": [
+        "Exact same value 92.95 billion m3 is repeated for each year 2004-2022 (19 rows). Treat this as a carried-forward/published value, not 19 independent measurements."
+      ]
+    },
+    "ER.H2O.FWST.ZS": {
+      "rows": 48,
+      "year_start": 1975,
+      "year_end": 2022,
+      "distinct_values": 30,
+      "quality_flags": [
+        "Exact same value 81.28908129% is repeated for each year 2004-2022 (19 rows). Treat this as a carried-forward/published value, not 19 independent measurements."
+      ]
+    },
+    "NV.IND.TOTL.ZS": {
+      "rows": 66,
+      "year_start": 1960,
+      "year_end": 2025,
+      "distinct_values": 66,
+      "quality_flags": []
+    }
+  },
+  "recommended_use": "Contextual national indicator only. Do not train annual time-series models on the two water series without verifying source methodology; do not infer plant-level process values.",
+  "validation_method": "Row counts, year coverage and exact adjacent-year value runs computed from the downloaded CSV."
+}
