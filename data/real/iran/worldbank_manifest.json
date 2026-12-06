@@ -1,0 +1,28 @@
+{
+  "dataset": "World Bank Iran public indicators",
+  "country": "IRN",
+  "retrieved_utc": "2026-12-06T12:14:47.324102+00:00",
+  "rows": 162,
+  "indicators": {
+    "ER.H2O.FWTL.K3": {
+      "name": "Annual freshwater withdrawals, total",
+      "unit": "billion cubic meters",
+      "upstream_source": "FAO AQUASTAT",
+      "license": "CC BY 4.0"
+    },
+    "ER.H2O.FWST.ZS": {
+      "name": "Level of water stress",
+      "unit": "percent of available freshwater resources",
+      "upstream_source": "FAO AQUASTAT",
+      "license": "CC BY 4.0"
+    },
+    "NV.IND.TOTL.ZS": {
+      "name": "Industry value added",
+      "unit": "percent of GDP",
+      "upstream_source": "World Bank national accounts data",
+      "license": "World Bank Open Data; verify current indicator metadata"
+    }
+  },
+  "errors": [],
+  "classification": "real national statistics; not site/plant operational telemetry"
+}
