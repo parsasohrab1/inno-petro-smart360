@@ -1,0 +1,1 @@
+{"dataset":"petromind360_ot_events_demo_v1","data_mode":"synthetic_demo","records":[{"event_id":"OT-DEMO-001","asset_id":"ENG-WS-02","severity":"high","event_type":"failed_login_burst","source":"synthetic_generator","disposition":"review_required"}]}
