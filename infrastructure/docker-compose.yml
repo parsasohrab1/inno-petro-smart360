@@ -1,0 +1,11 @@
+services:
+  petromind360:
+    build:
+      context: ..
+      dockerfile: infrastructure/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      PETROMIND_DATA_MODE: synthetic_demo
+    restart: unless-stopped
+    # Demo only; never connect directly to plant OT networks.
