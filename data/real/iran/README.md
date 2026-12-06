@@ -1,16 +1,22 @@
 # Iran public data sources
 
-This directory is reserved for **observed Iranian public statistics**, separate from industrial telemetry and synthetic demo data.
+## Acquired dataset
 
-## Implemented acquisition route
+The repository now contains `worldbank_indicators.csv` and `worldbank_manifest.json`:
+- 162 observed national indicator rows downloaded on 2026-12-06.
+- Country: Iran (IRN).
+- Indicators: annual freshwater withdrawals (billion m³), level of water stress (%), and industry value added (% GDP).
+- Water indicator source: FAO AQUASTAT via World Bank WDI; the World Bank indicator pages identify CC BY 4.0 for these water series.
+- API: https://api.worldbank.org/v2/country/IRN/indicator/
+- API documentation: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api
 
-- World Bank Open Data API, country code `IRN`: public national indicators such as electricity production, electricity access, industry value added, CO2 emissions and freshwater withdrawals.
-- Run: `python data/scripts/download_worldbank_iran.py`
-- Output: `data/real/iran/worldbank_indicators.csv`
-- API documentation: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api-documentation
-- Country page: https://data.worldbank.org/country/iran-islamic-rep
+**Important quality caveat:** the two water series include repeated values in adjacent years in the API response. Retain the raw source values and flag these repeated stretches; do not treat them as independent annual measurements or train a time-series model on them without verifying the source methodology. Industry value added has a different source/methodology and must retain its indicator-specific metadata.
 
-These are real national statistical observations, **not** process historian tags or plant-level measurements. They are appropriate for macro-context, benchmarking and PetroDecision/PetroMarket context only.
+These are real national statistical observations, **not** process historian tags or plant-level measurements. They are appropriate for macro-context and PetroDecision/PetroMarket context; water indicators can contextualize PetroWater but cannot calibrate plant-level water balance or treatment models.
+
+## Re-acquisition
+
+Run `python data/scripts/download_worldbank_iran.py`, or trigger the GitHub Actions workflow **Acquire Iran public indicators**. The workflow refreshes the CSV and manifest and commits changes to `main`.
 
 ## Additional Iran-specific sources (manual/API access and licensing review required)
 
@@ -18,7 +24,7 @@ These are real national statistical observations, **not** process historian tags
 |---|---|---|
 | Iran Data Portal (Syracuse) | Downloadable government-source spreadsheets; includes energy and environment | Catalogued; per-file provenance and reuse terms must be checked |
 | Iran Open Data | Energy, markets, trade, environment and sector datasets | Catalogued; bulk access/download may require subscription |
-| IEA World Energy Balances | Iran energy balances, historical series; documentation notes direct Ministry of Energy communication for 1999–2023 | Catalogued; database licensing/access restrictions apply |
+| IEA World Energy Balances | Iran energy balances, historical series; documentation notes direct Ministry of Energy communication for 1999–2023 | Catalogued; licensed database; not mirrored |
 | Iran Ministry of Energy / Tavanir | Electricity generation, consumption and sector statistics | Requires official source/API/file and permission verification |
 | Iran Water Resources Management Company | Basin, reservoir, groundwater and water-resource statistics | Requires official source/API/file and permission verification |
 | Iran Meteorological Organization | Weather observations useful for energy/water normalization | Requires official data access and license verification |
