@@ -34,6 +34,7 @@ jobs:
           python-version: "3.11"
       - run: pip install -r requirements.txt
       - run: python -m compileall -q app backend src ml data/scripts
+      - run: node --check frontend/app.js
       - run: pytest -q
       - name: Train real-data benchmark
         run: python ml/train_ett_forecast.py
