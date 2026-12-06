@@ -10,7 +10,7 @@ The repository now contains `worldbank_indicators.csv` and `worldbank_manifest.j
 - API: https://api.worldbank.org/v2/country/IRN/indicator/
 - API documentation: https://datahelpdesk.worldbank.org/knowledgebase/articles/889392-about-the-indicators-api
 
-**Important quality caveat:** the two water series include repeated values in adjacent years in the API response. Retain the raw source values and flag these repeated stretches; do not treat them as independent annual measurements or train a time-series model on them without verifying the source methodology. Industry value added has a different source/methodology and must retain its indicator-specific metadata.
+**Important quality caveat:** in the downloaded API response, both water series repeat exactly the same value for every year from 2004 through 2022 (19 rows each). This is not 19 independent annual measurements. The row counts, distinct values and repetition spans are recorded in `quality_report.json`. Do not train annual time-series models on these water series without verifying the upstream methodology. Industry value added has a different source/methodology and must retain its indicator-specific metadata.
 
 These are real national statistical observations, **not** process historian tags or plant-level measurements. They are appropriate for macro-context and PetroDecision/PetroMarket context; water indicators can contextualize PetroWater but cannot calibrate plant-level water balance or treatment models.
 
