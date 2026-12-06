@@ -1,0 +1,2 @@
+# Real plant data — empty by design
+No real operational data has been supplied or connected. Use a site-approved secure data store and approved read-only gateway. Do not commit raw historian/LIMS/ERP exports or confidential OT data to this repository.
