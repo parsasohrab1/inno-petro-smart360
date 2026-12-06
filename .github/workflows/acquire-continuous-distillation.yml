@@ -2,6 +2,10 @@ name: Acquire TUM continuous distillation dataset
 
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - "data/scripts/download_continuous_distillation.py"
+      - ".github/workflows/acquire-continuous-distillation.yml"
 
 permissions:
   contents: read
