@@ -1,0 +1,2 @@
+# Data zones
+`synthetic/` contains demo-only generated data. `real/` is intentionally empty and documents the approved data onboarding boundary. `schemas/` contains data contracts. Never commit plant exports, credentials, personal data or sensitive OT configuration.
