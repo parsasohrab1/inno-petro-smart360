@@ -31,6 +31,18 @@ DATASETS = [
         "limitation": "National statistics; not plant telemetry. Water series carry the same value forward for 2004-2022 and are not suitable for naive annual time-series training",
     },
     {
+        "id": "iran_petrochemical_effluent_2018",
+        "name": "Iran petrochemical complex effluent published measurements (2018 summary)",
+        "data_class": "real_observed_public_published_summary",
+        "geography": "Iran; complex anonymized by authors",
+        "modules": ["PetroWater AI", "PetroDecision"],
+        "path": "data/real/iran/petrochemical_effluent_2018_summary.csv",
+        "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6139488/",
+        "license": "CC BY 4.0",
+        "status": "downloaded_published_summary",
+        "limitation": "Published channel-level summary only; underlying 150 sample-level rows are not present in this CSV; insufficient for ML fitting",
+    },
+    {
         "id": "swat_wadi",
         "name": "SWaT / WADI water ICS testbed",
         "data_class": "real_testbed",
