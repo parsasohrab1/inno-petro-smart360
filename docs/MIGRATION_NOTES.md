@@ -1,0 +1,4 @@
+# Migration notes
+The PetroMind 360 FastAPI MVP, product catalog, BRS, SRS, architecture, FanTop technical defense, pilot plan and API tests were copied from i-petro/products/petromind360 into this standalone repository. The legacy implementation is retained at app/main.py; backend/main.py is the new ASGI import path. The frontend folder is a separated RTL web shell. Synthetic samples are explicitly tagged. The real-data area is intentionally empty.
+
+No live industrial connector, database persistence, production authentication, trained plant-specific model, calibrated digital twin or PLC/DCS write pathway is claimed by this migration.
