@@ -2,8 +2,8 @@
 
 | Dataset | Geography | Type | Module(s) | Current status | Use / limitation |
 |---|---|---|---|---|---|
-| ETTh1 | China, two transformer stations | Real hourly equipment time series | PetroMonitor, PetroOptimize | Downloaded into repo unchanged | Transfer benchmark for time-series forecasting; not petrochemical data |
-| World Bank IRN indicators | Iran, national | Real national statistics | PetroDecision, PetroMarket; contextual covariates for Water/Energy | Downloader implemented; execute on a network-enabled host | Not plant telemetry; indicators retain original units/definitions |
+| ETTh1 | China, two transformer stations | Real hourly equipment time series | PetroMonitor, PetroOptimize | Downloaded unchanged; benchmark model trained | Transfer benchmark only; not petrochemical data |
+| World Bank IRN indicators | Iran, national | Real national statistics | PetroWater context, PetroDecision, PetroMarket | Downloaded: 162 observations across 3 indicators; manifest stored | Annual macro context only; not plant telemetry; water series have repeated adjacent-year values and need quality review |
 | Iran Data Portal spreadsheets | Iran | Government-source statistics | PetroDecision, PetroMarket | Catalogued; per-file access/license review pending | Some files downloadable; cite original government source |
 | Iran Open Data | Iran | Energy, market, trade, environment | PetroDecision, PetroMarket | Catalogued; bulk downloads may be subscription-gated | Review subscription terms and dataset licenses |
 | IEA World Energy Balances | Iran + global | Energy balances | PetroDecision, PetroOptimize context | Catalogued; licensed database | Not assumed freely redistributable |
