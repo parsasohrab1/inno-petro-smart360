@@ -148,3 +148,15 @@ refreshScope();loadWater();loadSecurity();
 def root_dashboard():
     """Serve the enhanced executive view as the default landing page."""
     return executive_dashboard()
+
+
+# --- Standalone frontend shell ---
+from pathlib import Path as _Path
+from fastapi.staticfiles import StaticFiles as _StaticFiles
+from fastapi.responses import FileResponse as _FileResponse
+_FRONTEND_DIR = _Path(__file__).resolve().parents[1] / "frontend"
+app.mount("/static", _StaticFiles(directory=str(_FRONTEND_DIR)), name="static")
+
+@app.get("/frontend", include_in_schema=False)
+def frontend_shell():
+    return _FileResponse(_FRONTEND_DIR / "index.html")
