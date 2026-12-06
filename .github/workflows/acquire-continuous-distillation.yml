@@ -1,0 +1,26 @@
+name: Acquire TUM continuous distillation dataset
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download, checksum and extract source dataset
+        run: python data/scripts/download_continuous_distillation.py
+      - name: Upload source archive and extracted data
+        uses: actions/upload-artifact@v4
+        with:
+          name: tum-continuous-distillation-zenodo-17628963
+          path: data/real/world/chemical_process/continuous_distillation/
+          if-no-files-found: error
+          retention-days: 90
