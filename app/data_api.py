@@ -28,7 +28,7 @@ DATASETS = [
         "source": "https://api.worldbank.org/v2/country/IRN",
         "license": "Review World Bank terms before redistribution/commercial use",
         "status": "downloaded" if (ROOT / "data/real/iran/worldbank_indicators.csv").exists() else "acquisition_script_ready",
-        "limitation": "National statistics only; water series carry the same value forward for 2004-2022 and are not suitable for naive annual time-series training",
+        "limitation": "National statistics; not plant telemetry. Water series carry the same value forward for 2004-2022 and are not suitable for naive annual time-series training",
     },
     {
         "id": "swat_wadi",
