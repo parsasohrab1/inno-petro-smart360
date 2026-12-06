@@ -1,0 +1,32 @@
+name: Acquire Iran public indicators
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - "data/scripts/download_worldbank_iran.py"
+      - ".github/workflows/iran-data-acquisition.yml"
+permissions:
+  contents: write
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Download observed Iran indicators
+        run: python data/scripts/download_worldbank_iran.py
+      - name: Commit refreshed public data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/real/iran/worldbank_indicators.csv data/real/iran/worldbank_manifest.json
+          if git diff --cached --quiet; then
+            echo "No data changes to commit."
+          else
+            git commit -m "Update Iran public water and industry indicators"
+            git push origin HEAD:main
+          fi
