@@ -25,20 +25,55 @@
     "test": 2588,
     "method": "chronological; no random shuffling"
   },
-  "model": "HistGradientBoostingRegressor",
+  "selection_metric": "validation MAE",
+  "validation_baseline": {
+    "mae": 0.4260792141259177,
+    "rmse": 0.595839691856537,
+    "r2": 0.9287413847454656
+  },
+  "validation_scores": {
+    "Ridge": {
+      "mae": 0.43783542806966386,
+      "rmse": 0.598692348542959,
+      "r2": 0.9280574324223635
+    },
+    "HistGradientBoostingRegressor": {
+      "mae": 0.5903656635615981,
+      "rmse": 0.8255808352732719,
+      "r2": 0.8631963377794881
+    },
+    "RandomForestRegressor": {
+      "mae": 0.5393443657844625,
+      "rmse": 0.7091548382008388,
+      "r2": 0.8990606140863837
+    },
+    "ExtraTreesRegressor": {
+      "mae": 0.6075952149450105,
+      "rmse": 0.8279637411196626,
+      "r2": 0.8624054746884777
+    }
+  },
+  "selected_model": "Ridge",
   "test": {
-    "mae": 0.4362116388161293,
-    "rmse": 0.6460176649229592,
-    "r2": 0.948118848280352
+    "mae": 0.42585231199657925,
+    "rmse": 0.6334934365756147,
+    "r2": 0.9501109699371374
   },
   "persistence_baseline": {
     "mae": 0.4440707082311742,
-    "rmse": 0.6584791907288375
+    "rmse": 0.6584791907288375,
+    "r2": 0.9460979936257191
   },
-  "relative_mae_improvement_percent": 1.7695,
-  "training_run": "https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47648016802",
+  "promotion_gates": {
+    "validation_beats_persistence": false,
+    "test_beats_persistence": true
+  },
+  "promotion_status": "not_promoted_baseline_not_beaten",
+  "relative_mae_improvement_percent": 4.102589046497265,
+  "warning": "Transfer benchmark only. Not a petrochemical asset model and not site-calibrated. Despite a lower test MAE, the selected model failed the validation baseline gate and is therefore not promoted.",
+  "training_run": "https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47648489919",
+  "artifact_url": "https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47648489919/artifacts/15986747980",
   "artifact_name": "petromind360-ett-real-data-model",
   "artifact_retention_days": 90,
-  "trained_at_utc": "2026-12-06T12:13:39Z",
-  "warning": "Transfer benchmark only. Not a petrochemical asset model and not site-calibrated. MAE improvement over persistence is modest."
+  "trained_at_utc": "2026-12-06T12:18:43Z"
 }
