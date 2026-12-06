@@ -3,6 +3,7 @@
 | Dataset | Geography | Type | Module(s) | Current status | Use / limitation |
 |---|---|---|---|---|---|
 | ETTh1 | China, two transformer stations | Real hourly equipment time series | PetroMonitor, PetroOptimize | Downloaded unchanged; benchmark model trained | Transfer benchmark only; not petrochemical data |
+| Iran petrochemical effluent 2018 | Iran, anonymized petrochemical complex | Real measured published channel summaries; 28 water-quality variables | PetroWater AI, PetroDecision | Table 3 values transcribed and stored in `data/real/iran/petrochemical_effluent_2018_summary.csv` | Published channel-level summaries only; not the 150 raw hourly samples; too small for model fitting |
 | World Bank IRN indicators | Iran, national | Real national statistics | PetroWater context, PetroDecision, PetroMarket | Downloaded: 162 observations across 3 indicators; manifest stored | Annual macro context only; not plant telemetry; water series have repeated adjacent-year values and need quality review |
 | Iran Data Portal spreadsheets | Iran | Government-source statistics | PetroDecision, PetroMarket | Catalogued; per-file access/license review pending | Some files downloadable; cite original government source |
 | Iran Open Data | Iran | Energy, market, trade, environment | PetroDecision, PetroMarket | Catalogued; bulk downloads may be subscription-gated | Review subscription terms and dataset licenses |
