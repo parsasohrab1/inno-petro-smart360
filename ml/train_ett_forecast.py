@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Train a chronological one-step oil-temperature forecast on real ETTh1 observations."""
+"""Compare and train forecasting algorithms on real ETTh1 observations."""
 from __future__ import annotations
 import argparse
 import csv
@@ -8,7 +8,7 @@ from datetime import datetime
 from pathlib import Path
 import joblib
 import numpy as np
-from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.ensemble import ExtraTreesRegressor, HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -32,6 +32,13 @@ def load_rows(path: Path):
         y.append(values["OT"][i+1])
     return np.asarray(X), np.asarray(y)
 
+def scores(y_true, prediction):
+    return {
+        "mae": float(mean_absolute_error(y_true, prediction)),
+        "rmse": float(np.sqrt(mean_squared_error(y_true, prediction))),
+        "r2": float(r2_score(y_true, prediction)),
+    }
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--data", type=Path, default=DATA)
@@ -43,12 +50,28 @@ def main():
     X_train, y_train = X[:train_end], y[:train_end]
     X_val, y_val = X[train_end:val_end], y[train_end:val_end]
     X_test, y_test = X[val_end:], y[val_end:]
-    model = HistGradientBoostingRegressor(max_iter=180, learning_rate=.06,
-                                          max_leaf_nodes=15, l2_regularization=1.0,
-                                          random_state=42)
-    model.fit(np.vstack([X_train, X_val]), np.concatenate([y_train, y_val]))
-    pred = model.predict(X_test)
+
+    candidates = {
+        "HistGradientBoostingRegressor": HistGradientBoostingRegressor(
+            max_iter=180, learning_rate=.06, max_leaf_nodes=15,
+            l2_regularization=1.0, random_state=42),
+        "RandomForestRegressor": RandomForestRegressor(
+            n_estimators=160, min_samples_leaf=2, max_features=.8,
+            n_jobs=-1, random_state=42),
+        "ExtraTreesRegressor": ExtraTreesRegressor(
+            n_estimators=160, min_samples_leaf=2, max_features=.8,
+            n_jobs=-1, random_state=42),
+    }
+    validation_scores = {}
+    for name, candidate in candidates.items():
+        candidate.fit(X_train, y_train)
+        validation_scores[name] = scores(y_val, candidate.predict(X_val))
+    selected_name = min(validation_scores, key=lambda name: validation_scores[name]["mae"])
+    selected = candidates[selected_name]
+    selected.fit(np.vstack([X_train, X_val]), np.concatenate([y_train, y_val]))
+    prediction = selected.predict(X_test)
     persistence = X_test[:, 6]
+
     metrics = {
         "dataset": "ETTh1", "source": "https://github.com/zhouhaoyi/ETDataset",
         "license": "CC BY-ND 4.0; raw dataset redistributed unchanged",
@@ -56,17 +79,21 @@ def main():
         "features": FEATURE_NAMES,
         "split": {"train": train_end, "validation": val_end-train_end, "test": len(y_test),
                   "method": "chronological; no random shuffling"},
-        "model": "HistGradientBoostingRegressor",
-        "test": {"mae": float(mean_absolute_error(y_test, pred)),
-                 "rmse": float(np.sqrt(mean_squared_error(y_test, pred))),
-                 "r2": float(r2_score(y_test, pred))},
-        "persistence_baseline": {"mae": float(mean_absolute_error(y_test, persistence)),
-                                 "rmse": float(np.sqrt(mean_squared_error(y_test, persistence)))},
+        "selection_metric": "validation MAE",
+        "validation_scores": validation_scores,
+        "selected_model": selected_name,
+        "test": scores(y_test, prediction),
+        "persistence_baseline": scores(y_test, persistence),
         "warning": "Transfer benchmark only. Not a petrochemical asset model and not site-calibrated.",
     }
+    baseline_mae = metrics["persistence_baseline"]["mae"]
+    metrics["relative_mae_improvement_percent"] = (
+        (baseline_mae - metrics["test"]["mae"]) / baseline_mae * 100.0
+    )
     args.output.mkdir(parents=True, exist_ok=True)
-    joblib.dump({"model": model, "features": FEATURE_NAMES, "target": "OT",
-                 "dataset": "ETTh1", "data_class": "public_real_transfer_benchmark"},
+    joblib.dump({"model": selected, "model_name": selected_name,
+                 "features": FEATURE_NAMES, "target": "OT", "dataset": "ETTh1",
+                 "data_class": "public_real_transfer_benchmark"},
                 args.output / "ett_ot_forecast.joblib")
     (args.output / "metrics.json").write_text(json.dumps(metrics, indent=2), encoding="utf-8")
     print(json.dumps(metrics, indent=2))
