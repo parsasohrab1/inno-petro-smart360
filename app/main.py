@@ -160,3 +160,8 @@ app.mount("/static", _StaticFiles(directory=str(_FRONTEND_DIR)), name="static")
 @app.get("/frontend", include_in_schema=False)
 def frontend_shell():
     return _FileResponse(_FRONTEND_DIR / "index.html")
+
+
+# Public data provenance and trained benchmark status APIs
+from app.data_api import router as _data_router
+app.include_router(_data_router)
