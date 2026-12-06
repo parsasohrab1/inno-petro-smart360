@@ -6,8 +6,11 @@ on:
       - "backend/**"
       - "frontend/**"
       - "src/**"
+      - "data/**"
+      - "ml/**"
       - "tests/**"
       - "requirements.txt"
+      - "pytest.ini"
       - ".github/workflows/petromind360-ci.yml"
   pull_request:
     paths:
@@ -15,11 +18,14 @@ on:
       - "backend/**"
       - "frontend/**"
       - "src/**"
+      - "data/**"
+      - "ml/**"
       - "tests/**"
       - "requirements.txt"
+      - "pytest.ini"
       - ".github/workflows/petromind360-ci.yml"
 jobs:
-  test:
+  test-and-train:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,5 +33,14 @@ jobs:
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - run: python -m compileall -q app backend src
+      - run: python -m compileall -q app backend src ml data/scripts
       - run: pytest -q
+      - name: Train real-data benchmark
+        run: python ml/train_ett_forecast.py
+      - name: Upload trained model and evaluation
+        uses: actions/upload-artifact@v4
+        with:
+          name: petromind360-ett-real-data-model
+          path: models/real/ett/
+          if-no-files-found: error
+          retention-days: 90
