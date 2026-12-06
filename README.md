@@ -15,7 +15,7 @@ PetroWater AI، PetroQuality AI، PetroSecure AI، PetroTwin، PetroOptimize، P
 - `data/synthetic/` داده‌های ساختگی دمو، کاملاً جدا از داده واقعی
 - `data/DATA_CATALOG.md` ثبت منبع، مجوز، دامنه و کاربرد هر مجموعه‌داده
 - `models/real/` خروجی مدل‌های آموزش‌دیده و معیارهای ارزیابی
-- `docs/` BRS، SRS، معماری، دفاع فنی و پایلوت
+- `docs/` BRS، SRS، معماری، دفاع فنی، پایلوت و راهبرد داده واقعی
 - `tests/` تست‌های API، داده و ML
 
 ## اجرا
