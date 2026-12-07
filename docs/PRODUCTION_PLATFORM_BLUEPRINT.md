@@ -12,12 +12,12 @@ M6 is a customer/site pilot gate: a named site, approved data owner, signed data
 
 ## 2. Target architecture
 
-1. **Identity and tenancy:** OIDC/SSO integration; local development identity only for isolated tests; roles scoped by tenant and site. Roles: platform_admin, tenant_admin, site_admin, process_engineer, reliability_engineer, data_engineer, analyst, operator_readonly, auditor.
-2. **Operational metadata:** PostgreSQL for tenants, sites, users, roles, tag dictionary, data-source registrations, data-quality results, recommendations, model releases and audit events. Alembic migrations; encrypted backups and restore drills.
+1. **Identity and tenancy:** OIDC/JWKS JWT verification, role checks and tenant/site scope enforcement are implemented for the first API slice; customer SSO/IdP claim mapping and production deployment validation remain open. Roles: platform_admin, tenant_admin, site_admin, process_engineer, reliability_engineer, data_engineer, analyst, operator_readonly, auditor.
+2. **Operational metadata:** SQLAlchemy persistence for tenants, sites, telemetry and audit events plus an initial Alembic PostgreSQL migration are implemented. User/role administration, tag dictionary, source registry, recommendation/model metadata, encrypted backups and restore drills remain open.
 3. **Time-series data:** TimescaleDB/PostgreSQL or customer-approved historian replica. Keep immutable source payloads and normalized observations separately. Partition by tenant/site/time; retention and deletion policies must be contractual.
 4. **Ingestion:** batch CSV/Parquet, HTTPS API, MQTT over TLS, and OPC UA client adapter. The connector runs in an approved OT DMZ or edge zone. No cloud-to-PLC route and no write/control methods.
-5. **DVR:** schema, timestamp/timezone, unit, range, rate-of-change, freshness, duplicate, missingness, sensor status, cross-tag balance and lineage checks. Every finding has rule version, severity, input reference and disposition.
-6. **AI/model lifecycle:** immutable dataset snapshots, reproducible training metadata, group/time-aware splits, model registry, approval status, champion/challenger, rollback, drift monitoring and model cards.
+5. **DVR:** an initial API validates required fields, timezone-aware timestamps, finite numeric values, unit shape, provenance, scope and duplicate tag/time pairs. Tag-specific ranges, rate-of-change, freshness, missingness, sensor status, cross-tag balance, lineage and rule-version governance remain to be implemented.
+6. **AI/model lifecycle:** ETTh1 benchmark training exists. Dataset snapshots, model registry, approval lifecycle, champion/challenger, rollback, drift monitoring and site model cards remain to be implemented.
 7. **Advisory workflow:** recommendation lifecycle = draft → engineering review → operator review → accepted/rejected/deferred → outcome recorded. No control-system command endpoint.
 8. **Observability:** structured logs, metrics, traces, health/readiness probes, alerting, dependency inventory and vulnerability scanning.
 
