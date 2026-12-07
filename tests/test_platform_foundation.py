@@ -80,3 +80,26 @@ def test_test_identity_headers_are_disabled_outside_test_environment(monkeypatch
     response = client.get("/api/v1/tenants/tenant-x/audit",
         headers=headers("forged-admin", ["platform_admin"]))
     assert response.status_code == 401
+
+
+def test_synthetic_historian_read_only_simulator_flows_through_dvr():
+    tenant, site = setup_tenant_site()
+    auth = headers("historian-engineer", ["data_engineer"], [tenant], [site])
+    sample = client.get(
+        f"/api/v1/tenants/{tenant}/sites/{site}/historian/simulator/sample?count=2",
+        headers=auth,
+    )
+    assert sample.status_code == 200
+    payload = sample.json()
+    assert payload["mode"] == "synthetic_simulator"
+    assert payload["read_only"] is True
+    assert len(payload["records"]) == 6
+    assert all(record["provenance"] == "synthetic" for record in payload["records"])
+
+    ingested = client.post(
+        f"/api/v1/tenants/{tenant}/sites/{site}/telemetry",
+        json={"records": payload["records"]},
+        headers=auth,
+    )
+    assert ingested.status_code == 202
+    assert ingested.json()["accepted_count"] == 6
