@@ -9,6 +9,9 @@ on:
       - "data/**"
       - "ml/**"
       - "tests/**"
+      - "migrations/**"
+      - "infrastructure/**"
+      - "alembic.ini"
       - "requirements.txt"
       - "pytest.ini"
       - ".github/workflows/petromind360-ci.yml"
@@ -21,21 +24,70 @@ on:
       - "data/**"
       - "ml/**"
       - "tests/**"
+      - "migrations/**"
+      - "infrastructure/**"
+      - "alembic.ini"
       - "requirements.txt"
       - "pytest.ini"
       - ".github/workflows/petromind360-ci.yml"
 jobs:
   test-and-train:
     runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: petromind_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d petromind_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql+psycopg://postgres:postgres@localhost:5432/petromind_test
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
       - run: pip install -r requirements.txt
-      - run: python -m compileall -q app backend src ml data/scripts
+      - run: python -m compileall -q app backend src ml data/scripts migrations
       - run: node --check frontend/app.js
       - run: pytest -q
+      - name: Apply PostgreSQL schema migration
+        run: alembic upgrade head
+      - name: Verify PostgreSQL audit log is append-only
+        run: |
+          python - <<'PY'
+          from sqlalchemy import create_engine, text
+          from sqlalchemy.exc import DBAPIError
+          engine = create_engine(__import__("os").environ["DATABASE_URL"])
+          with engine.begin() as conn:
+              conn.execute(text("""
+                INSERT INTO audit_events
+                (event_time_utc, actor_id, tenant_id, site_id, action, resource, outcome, details_json)
+                VALUES (CURRENT_TIMESTAMP, 'ci', 'ci-tenant', NULL, 'ci.smoke', 'audit', 'success', '{}')
+              """))
+          for statement in (
+              "UPDATE audit_events SET outcome='tampered' WHERE action='ci.smoke'",
+              "DELETE FROM audit_events WHERE action='ci.smoke'"
+          ):
+              try:
+                  with engine.begin() as conn:
+                      conn.execute(text(statement))
+              except DBAPIError:
+                  pass
+              else:
+                  raise SystemExit("Audit mutation unexpectedly succeeded")
+          with engine.connect() as conn:
+              count = conn.execute(text("SELECT count(*) FROM audit_events WHERE action='ci.smoke'")).scalar_one()
+          assert count == 1, f"Expected immutable audit row, found {count}"
+          print("PostgreSQL audit append-only trigger: PASS")
+          PY
       - name: Train real-data benchmark
         run: python ml/train_ett_forecast.py
       - name: Upload trained model and evaluation
