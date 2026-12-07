@@ -1,7 +1,10 @@
 from __future__ import annotations
 
+import json
 import os
+import urllib.request
 from dataclasses import dataclass
+from functools import lru_cache
 from typing import Any
 import jwt
 from jwt import PyJWKClient
@@ -16,6 +19,20 @@ class Principal:
 
 def _csv(value: str | None) -> frozenset[str]:
     return frozenset(x.strip() for x in (value or "").split(",") if x.strip())
+
+@lru_cache(maxsize=16)
+def _jwks_client(issuer: str, explicit_jwks_url: str):
+    if explicit_jwks_url:
+        jwks_url = explicit_jwks_url
+    else:
+        discovery_url = issuer.rstrip("/") + "/.well-known/openid-configuration"
+        request = urllib.request.Request(discovery_url, headers={"Accept": "application/json"})
+        with urllib.request.urlopen(request, timeout=10) as response:
+            metadata = json.load(response)
+        jwks_url = metadata.get("jwks_uri")
+        if not jwks_url:
+            raise ValueError("OIDC discovery document has no jwks_uri")
+    return PyJWKClient(jwks_url, cache_jwk_set=True, lifespan=300)
 
 def get_principal(
     authorization: str | None = Header(default=None),
@@ -33,8 +50,8 @@ def get_principal(
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail="Valid OIDC bearer token required")
     token = authorization.split(" ", 1)[1].strip()
     try:
-        jwks_url = os.getenv("OIDC_JWKS_URL", f"{issuer}/.well-known/jwks.json")
-        signing_key = PyJWKClient(jwks_url).get_signing_key_from_jwt(token).key
+        client = _jwks_client(issuer, os.getenv("OIDC_JWKS_URL", ""))
+        signing_key = client.get_signing_key_from_jwt(token).key
         claims: dict[str, Any] = jwt.decode(
             token, signing_key, algorithms=["RS256", "ES256"],
             audience=audience, issuer=issuer, options={"require": ["exp", "iat", "sub", "iss", "aud"]}
