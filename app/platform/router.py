@@ -3,7 +3,7 @@ from __future__ import annotations
 import json
 from datetime import datetime, timezone
 from typing import Any
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -12,6 +12,7 @@ from app.platform.auth import Principal, get_principal, require_roles, require_s
 from app.platform.db import get_db
 from app.platform.dvr import validate_batch
 from app.platform.models import AuditEvent, Site, Telemetry, Tenant
+from app.platform.historian import SyntheticHistorianSimulator
 
 router = APIRouter(prefix="/api/v1", tags=["platform-foundation"])
 
@@ -116,3 +117,34 @@ def list_audit(tenant_id: str, limit: int = 200,
             "actor_id": r.actor_id, "tenant_id": r.tenant_id, "site_id": r.site_id,
             "action": r.action, "resource": r.resource, "outcome": r.outcome,
             "details": json.loads(r.details_json)} for r in rows]}
+
+
+@router.get("/tenants/{tenant_id}/sites/{site_id}/historian/simulator/sample")
+def historian_simulator_sample(
+    tenant_id: str,
+    site_id: str,
+    count: int = 10,
+    tags: str = Query(default="DIST-TEMP-101,DIST-PRESS-101,DIST-FLOW-101"),
+    principal: Principal = Depends(require_roles("data_engineer", "process_engineer", "site_admin")),
+    db: Session = Depends(get_db),
+):
+    """Return synthetic historian readings for read-only connector-contract testing."""
+    require_scope(principal, tenant_id, site_id)
+    site = db.get(Site, site_id)
+    if not site or site.tenant_id != tenant_id:
+        raise HTTPException(status_code=404, detail="Site not found in tenant")
+    if not 1 <= count <= 1000:
+        raise HTTPException(status_code=422, detail="count must be between 1 and 1000")
+    tag_ids = [tag.strip() for tag in tags.split(",") if tag.strip()]
+    if not tag_ids or len(tag_ids) > 50:
+        raise HTTPException(status_code=422, detail="Provide between 1 and 50 tag IDs")
+    records = SyntheticHistorianSimulator().read_snapshot(tag_ids, count=count)
+    write_audit(db, principal.subject, tenant_id, site_id, "historian.simulator.read",
+                "synthetic_historian", "success", {"record_count": len(records), "tags": tag_ids})
+    return {
+        "mode": "synthetic_simulator",
+        "read_only": True,
+        "provenance": "synthetic",
+        "records": records,
+        "note": "Synthetic connector test data only; this endpoint is not connected to a live Historian or OT network.",
+    }
