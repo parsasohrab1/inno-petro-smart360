@@ -1,0 +1,151 @@
+# PetroMind 360 — Product Maturity Assessment
+Assessment date: 2026-12-07
+Repository: https://github.com/parsasohrab1/inno-ppt-petromind360
+
+## 1. Executive assessment
+**Overall verdict:** PetroMind 360 is a credible integrated product concept and a working demonstration prototype, but it is not yet an industrially deployable platform. The repository has a runnable FastAPI application, Persian RTL dashboard, nine-module inventory, data catalog, a real-data forecasting benchmark, documentation, tests and CI. The implemented runtime remains predominantly demonstration logic and synthetic KPIs. There is no production identity/access layer, operational database, live historian/LIMS/CMMS integration, site-calibrated process model, industrial anomaly detection model, or customer-site acceptance evidence.
+
+### Maturity scale
+- M0 — Concept: requirements and product definition only.
+- M1 — Demonstrator: UI, static/sample data and illustrative flows.
+- M2 — Functional prototype: executable APIs, repeatable data/model pipelines and automated tests.
+- M3 — Integrated pilot candidate: controlled ingestion, persistence, security, model registry/monitoring and a defined pilot use case.
+- M4 — Site-validated pilot: approved site data, independent validation, user acceptance and measured KPIs.
+- M5 — Production-ready product: resilient, secure, supportable, multi-site deployment with governance, operations and repeatable commercial rollout.
+
+**Current overall level: M2 (functional prototype), with several modules still at M0–M1. Industrial readiness: M1–M2.** No site integration or site validation evidence is present.
+
+## 2. Evidence-based current state
+### Implemented and verifiable
+- FastAPI application and endpoints for health, modules, overview, illustrative scenario, water demo, planning recommendation and simulated security events.
+- Persian RTL frontend and nine-module executive view.
+- Data catalog API and separation of synthetic, public observed, national-statistics, lab/pilot and transfer-benchmark data classes.
+- ETTh1 real transformer telemetry file and repeatable next-hour oil-temperature forecasting pipeline.
+- Iranian petrochemical effluent 2018 published channel-summary CSV and provenance/limitations documentation.
+- BRS, SRS, architecture, technical defense, pilot plan and data strategy documents.
+- Unit/API tests, Python compile check, JavaScript syntax check and CI pipeline.
+- Latest observed PetroMind 360 CI run (47649401508) completed successfully, including tests, ETTh1 training and artifact upload.
+
+### Not implemented or not evidenced
+- No production database, time-series store, migrations or backup/restore.
+- No authentication, SSO, RBAC enforcement, tenant/site data isolation or production audit log.
+- No live or approved read-only OT connector, historian, LIMS, CMMS, ERP or market-data connector.
+- No deployed data quality/DVR service with quarantine, reconciliation, lineage or operator workflow.
+- No process-grade digital twin calibrated against a real petrochemical site.
+- No anomaly-detection model trained and evaluated on the TUM continuous-distillation dataset.
+- No model registry, model serving lifecycle, drift monitoring or retraining approval workflow.
+- No end-to-end recommendation lifecycle (review, accept/reject, reason, expiry, audit).
+- No load, resilience, penetration, backup recovery or operational acceptance evidence.
+- No customer pilot, site KPI baseline or verified economic-benefit report.
+
+### Dataset acquisition status
+- ETTh1 is present and the forecasting benchmark training is included in successful CI. It is transformer telemetry, not petrochemical process data.
+- The Iran petrochemical effluent file contains published channel-level summaries, not the underlying 150 sample-level measurements; it is not sufficient for supervised/time-series model fitting.
+- TUM continuous distillation source is registered and an acquisition workflow exists. The latest acquisition run (47649424146) failed at the download/checksum/extraction step; no successful artifact was confirmed. The precise failure reason has not been verified from accessible job logs. Do not mark the dataset as downloaded or claim anomaly-model training.
+- NoBOOM and batch-distillation datasets are catalogued as acquisition-pending. NoBOOM's industrial/lab/pilot subsets require provenance and per-file license review.
+- No public Iranian petrochemical DCS/Historian time series suitable for plant anomaly training has been verified.
+
+## 3. Module-by-module maturity
+| Module | Current level | Evidence | Main blocker to next level |
+|---|---:|---|---|
+| PetroWater AI | M1 | Synthetic water summary; Iranian published effluent summary catalogued | Real synchronized flow/lab data, water balance, DVR, site validation |
+| PetroQuality AI | M0–M1 | Product definition and demo KPI only | Batch/grade/LIMS/process-tag dataset, leakage-safe quality model and validation |
+| PetroSecure AI | M0–M1 | Simulated event endpoint and architecture | Passive OT inventory/event integration, access controls, incident workflow |
+| PetroTwin | M1 | What-if concept and illustrative scenario; no calibrated process model | First-principles or hybrid model, parameter estimation, validation against site data |
+| PetroOptimize | M1 | Descriptive KPI and advisory positioning | Objective/constraints, validated twin, robust optimizer and operator approval |
+| PetroMonitor | M2 (benchmark pipeline only) | ETTh1 forecasting pipeline and public TUM source integration scaffold | Complete TUM acquisition, anomaly model, event-level metrics and site asset data |
+| PetroPlan | M1–M2 | Simplified planning recommendation endpoint and tests | Formal optimization model, realistic constraints, solver, scenario persistence |
+| PetroMarket | M0–M1 | Module definition and sample indicators | Licensed price/market connectors, source timestamps, currency/basis normalization |
+| PetroDecision | M1 | Executive dashboard and synthetic KPIs | Governed KPI definitions, persisted lineage, multi-site access and finance-approved benefits |
+
+A module's level is not a claim of industrial certification. PetroMonitor's M2 refers only to the maturity of a transferable research benchmark pipeline, not a petrochemical-site anomaly product.
+
+## 4. Principal product risks
+1. Demo data can be mistaken for measured site performance. The UI must display a per-widget provenance badge: Synthetic / Public benchmark / Lab pilot / Site-approved / Stale / Unavailable.
+2. The current scenario endpoint is an illustrative weighted-index calculation. It must not be presented as an optimizer, process forecast, financial margin forecast or operational recommendation.
+3. Dataset metadata and acquisition state can drift. Catalog status must be generated from verified manifests/artifacts, not manually asserted.
+4. No production security boundary exists yet. The product must not be connected to plant networks before identity, site scoping, secure gateway and threat review are implemented.
+5. Nine modules are too broad for first industrial validation. Build a vertical slice around one use case and one site before expanding the full suite.
+6. No measured benefit evidence exists. Avoid percentage savings, availability improvements or revenue claims until a controlled baseline and customer sign-off exist.
+
+## 5. Recommended maturity roadmap
+### P0 — Make the data foundation trustworthy (next sprint)
+1. Repair the TUM acquisition workflow: retrieve current Zenodo record metadata at runtime; discover exact file keys, byte sizes and checksums from the record; download to a temporary path with retries/resume; verify source-provided checksum; validate archive contents; emit a machine-readable manifest; upload artifact only after all checks pass. Avoid hard-coded checksum/name assumptions unless pinned to a specific immutable record version and documented.
+2. Add acquisition tests using mocked Zenodo metadata, checksum mismatch, interrupted download, path traversal and already-existing destination cases.
+3. Make /api/data/catalog derive availability from manifests and file existence. Report identified, download_in_progress, download_failed, downloaded_verified, processed and model_trained as distinct states.
+4. Build a dataset inspection report: file inventory, row counts, columns, units, sampling interval, timestamp gaps, experiment IDs, class counts, anomaly intervals and missingness.
+5. Preserve source archive immutable; keep extracted raw data, processed data and features in separate folders. Store SHA-256 in addition to the source MD5.
+**Exit gate:** TUM archive is checksum-verified, extracted, schema-validated and visible in the dashboard with a provenance manifest.
+
+### P1 — Deliver a defensible anomaly-detection vertical slice
+1. Normalize TUM files into a common schema while preserving scenario, experiment, operating point, sensor, unit and original timestamp.
+2. Implement data-quality checks and a data-quality report before model fitting.
+3. Train an unsupervised model using normal training experiments only; evaluate against labelled anomalous experiments.
+4. Use group-wise experiment split; do not randomly split adjacent time rows.
+5. Compare robust rolling baseline, Isolation Forest and LOF; evaluate autoencoder only if sample volume and experiment count justify it.
+6. Report event-level precision/recall/F1, PR-AUC, false alarms/hour, detection delay, per-scenario metrics and confidence intervals where feasible.
+7. Save a reproducible bundle: model, feature schema, preprocessing, threshold, source manifest, commit SHA, metrics and limitations.
+8. Add inference API and an operator-facing alert review queue; keep outputs advisory.
+**Exit gate:** reproducible benchmark report and model artifact; performance exceeds a predeclared baseline on held-out experiments; limitations visible in UI.
+
+### P2 — Establish the minimum production platform
+1. PostgreSQL for metadata/configuration and a selected time-series store after deployment testing.
+2. Database migrations, backup/restore tests, retention and data deletion policy.
+3. OIDC/SSO, RBAC, site/tenant scoping and secrets management.
+4. Structured logs, metrics, tracing, health/readiness endpoints and alerting.
+5. Audit events for data imports, model runs, recommendation review and configuration changes.
+6. API versioning, pagination, validation, rate limiting and standardized error responses.
+7. Docker compose for local development and a documented production deployment profile.
+**Exit gate:** security review, restore drill, multi-site authorization tests, operational runbook and service monitoring.
+
+### P3 — Pilot-ready industrial integration
+1. Select one site and one use case, preferably a narrow PetroMonitor or PetroWater workflow.
+2. Obtain authorized Tag List, units, timestamp/time zone, historian extracts, lab/maintenance context, OEM limits and approved network architecture.
+3. Build read-only connector behind the customer's approved OT gateway/DMZ; no direct cloud-to-PLC route.
+4. Implement DVR checks: range, rate-of-change, freshness, duplicates, missingness, sensor status, unit consistency and process-balance reconciliation.
+5. Calibrate model on one period and independently test on another; document operating modes and out-of-distribution handling.
+6. Run advisory-only with operator feedback and compare against an agreed KPI baseline.
+**Exit gate:** customer IT/OT and process approval, independent validation, user acceptance and a signed pilot report.
+
+### P4 — Productize and scale to M5
+- Multi-site/holding data model and KPI dictionary.
+- Model registry, staged promotion, rollback, drift detection and retraining governance.
+- Recommendation lifecycle and approvals.
+- Resilience, disaster recovery, load/security testing, deployment automation and support SLA.
+- Repeatable onboarding pack, data contracts, integration adapters, admin guide and commercial service model.
+- Independently verified business outcomes and reference deployment.
+
+## 6. Suggested sequencing and focus
+Do not attempt to mature all nine modules simultaneously. Recommended sequence:
+1. PetroMonitor — establish measured-process anomaly detection on TUM, then transfer-validation with NoBOOM.
+2. PetroWater AI — use the Iranian effluent publication for reference analytics, then require a site's paired flow and lab time series.
+3. PetroTwin + PetroOptimize — develop only after a defined process unit, validated mass/energy balance and site data become available.
+4. PetroDecision — make this the governed holding-level aggregation layer after module KPIs have provenance and consistent definitions.
+5. PetroQuality, PetroPlan, PetroMarket and PetroSecure — develop as separate vertical slices once their required data owners, licenses and acceptance criteria are secured.
+
+## 7. Recommended KPIs for maturity tracking
+| Dimension | KPI |
+|---|---|
+| Data | % tags with owner/unit/timezone/source; completeness; freshness; invalid-value rate |
+| Integration | connector availability; ingestion lag; replay success; data loss |
+| ML | event recall; precision; PR-AUC; false alarms/hour; detection delay; drift |
+| Product use | active users; alerts reviewed; recommendation accept/reject rate; review latency |
+| Reliability | API availability; p95 latency; failed jobs; restore time |
+| Security | MFA/SSO coverage; RBAC test pass rate; audit coverage; unresolved critical findings |
+| Business | baseline-normalized energy/water/quality/maintenance KPI; finance/operations sign-off |
+
+## 8. Product claims and positioning
+**Safe current positioning:** Integrated petrochemical intelligence demonstrator with nine modular applications, a public-data benchmark pipeline and a defined read-only industrial pilot architecture.
+**Do not currently claim:** production-ready, connected to live plant, site-calibrated digital twin, validated petrochemical anomaly detection, autonomous optimization, verified savings, or certified OT cybersecurity.
+
+## 9. Immediate acceptance checklist
+- [ ] TUM archive acquired and source checksum verified.
+- [ ] Dataset inventory/schema/quality report committed.
+- [ ] Group-wise anomaly benchmark and metrics committed.
+- [ ] Model artifact and inference API available.
+- [ ] Provenance badges and verified catalog status displayed.
+- [ ] Recommendation review and audit trail implemented.
+- [ ] PostgreSQL + migrations + backup/restore tested.
+- [ ] Authentication/RBAC/site isolation tested.
+- [ ] Read-only gateway integration reviewed by site IT/OT.
+- [ ] Site-specific independent validation and pilot report completed.
