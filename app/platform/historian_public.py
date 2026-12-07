@@ -58,3 +58,41 @@ class ETTh1PublicReader:
                 if len(rows) >= count:
                     break
         return rows
+
+
+class SyntheticSeedReader:
+    """Read the repository-pinned deterministic synthetic demo time series."""
+
+    source_id = "petromind360-seeded-synthetic-v1"
+    dataset_version = "synthetic-seed-1"
+
+    def __init__(self, path: Path | None = None):
+        self.path = path or Path(__file__).resolve().parents[2] / "data/synthetic/historian_seed.csv"
+
+    def read_snapshot(self, tag_ids: Sequence[str], *, count: int = 100) -> list[dict[str, Any]]:
+        if not 1 <= count <= 1000:
+            raise ValueError("count must be between 1 and 1000")
+        if not self.path.is_file():
+            raise FileNotFoundError(f"Synthetic seed dataset not found at {self.path}")
+        requested = set(tag_ids)
+        rows: list[dict[str, Any]] = []
+        with self.path.open("r", encoding="utf-8", newline="") as stream:
+            for row in csv.DictReader(stream):
+                if row.get("tag_id") not in requested:
+                    continue
+                rows.append({
+                    "tag_id": row["tag_id"],
+                    "timestamp_utc": row["timestamp_utc"],
+                    "value": float(row["value"]),
+                    "unit": row["unit"],
+                    "provenance": "synthetic",
+                    "source_id": self.source_id,
+                    "dataset_version": self.dataset_version,
+                    "quality_flag": row.get("quality_flag", "good"),
+                })
+                if len(rows) >= count:
+                    break
+        unknown = requested - {row["tag_id"] for row in rows}
+        if unknown:
+            raise ValueError(f"Unknown synthetic seed tags or no rows: {sorted(unknown)}")
+        return rows
