@@ -53,3 +53,8 @@ The identity provider must issue role claims (`roles` or `groups`) and tenant/si
 4. Add historian simulator and read-only OPC UA adapter tests.
 5. Add model registry, model approval/rollback, data drift and model monitoring.
 6. Perform independent tenant-isolation, security, backup/restore and load tests.
+
+
+## CI integration evidence
+
+GitHub Actions run [47760218806](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760218806) passed Python compile, frontend syntax, pytest, PostgreSQL 16 Alembic migration and the append-only audit trigger smoke test. The test suite also verifies that test identity headers are rejected when `APP_ENV=production`. At the time this note was committed, the ETTh1 benchmark training/upload steps were still running.
