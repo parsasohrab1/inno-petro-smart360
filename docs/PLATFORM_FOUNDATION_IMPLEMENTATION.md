@@ -57,4 +57,11 @@ The identity provider must issue role claims (`roles` or `groups`) and tenant/si
 
 ## CI integration evidence
 
-GitHub Actions run [47760218806](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760218806) passed Python compile, frontend syntax, pytest, PostgreSQL 16 Alembic migration and the append-only audit trigger smoke test. The test suite also verifies that test identity headers are rejected when `APP_ENV=production`. At the time this note was committed, the ETTh1 benchmark training/upload steps were still running.
+GitHub Actions run [47760218806](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760218806) completed successfully:
+- Python compile and frontend syntax checks passed.
+- Pytest: **21 passed**.
+- PostgreSQL 16 initial Alembic migration passed.
+- PostgreSQL append-only audit trigger test passed for both UPDATE and DELETE.
+- ETTh1 benchmark training and artifact upload passed. Artifact: [petromind360-ett-real-data-model](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760218806/artifacts/16032968843).
+
+This validates the first technical vertical slice, not a production deployment or M5 release. Customer IdP integration, site-specific DVR, Historian adapter, model lifecycle and customer validation remain open.
