@@ -201,3 +201,22 @@ The current maturity rating remains **M2**. TUM acquisition is now a verified da
 ### 10.3 CI verification
 
 CI run [47759391473](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47759391473) completed successfully after the acquisition tests were added. Compile checks, frontend JavaScript syntax check, full pytest suite, ETTh1 real-data benchmark training and model artifact upload all passed. The ETTh1 model artifact is [petromind360-ett-real-data-model](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47759391473/artifacts/16033417740) (3,033 bytes; retention through 2027-03-07). This benchmark remains transformer telemetry, not petrochemical site data. A later CI run on the documentation-only follow-up commit was still running at the time of this assessment.
+
+### 10.4 Tenant-scoped platform API implementation — 2026-12-07
+
+A first executable vertical slice has been committed:
+- SQLAlchemy models and persistence for tenants, sites, telemetry and audit events.
+- Alembic initial PostgreSQL migration; production Compose applies migrations before API startup.
+- OIDC discovery/JWKS-based JWT verification with issuer, audience, expiry and signature checks.
+- Role-based authorization and explicit tenant/site scope enforcement.
+- Test-only identity headers gated strictly by `APP_ENV=test`.
+- DVR validation for required fields, timezone-aware timestamps, finite numeric values, units, provenance, scope mismatch and duplicate tag/time pairs within a batch.
+- Accepted-only telemetry persistence and audit events for administrative and ingestion actions.
+- PostgreSQL trigger preventing UPDATE/DELETE of audit events.
+- API tests for missing authentication, role/scope denial, DVR rejection, accepted-only persistence and audit creation.
+
+Routes and limitations are documented in [Platform Foundation Implementation](PLATFORM_FOUNDATION_IMPLEMENTATION.md).
+
+CI run [47760020120](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760020120) passed compile, frontend syntax, pytest and ETTh1 benchmark training on the initial API slice. A further CI run [47760122405](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760122405) was started to validate the PostgreSQL migration and audit append-only trigger against a real PostgreSQL service; do not mark that integration gate passed until the run completes successfully.
+
+**Maturity remains M2 / advancing toward M3.** This implementation does not yet include a configured customer IdP, production deployment, complete tag-specific DVR, Historian/OPC UA connector, model registry, drift monitoring, customer data or site validation. It is not M5.
