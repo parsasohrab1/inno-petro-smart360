@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+from threading import Lock
 from sqlalchemy import create_engine
 from sqlalchemy.orm import DeclarativeBase, sessionmaker
 
@@ -19,10 +20,19 @@ def build_engine(url: str | None = None):
 
 engine = build_engine()
 SessionLocal = sessionmaker(bind=engine, autoflush=False, autocommit=False, expire_on_commit=False)
+_schema_lock = Lock()
+_schema_ready = False
 
 def get_db():
+    global _schema_ready
     from app.platform import models  # noqa: F401
-    Base.metadata.create_all(bind=engine)
+    environment = os.getenv("APP_ENV", "development").lower()
+    if environment in {"test", "development", "dev"} and not _schema_ready:
+        with _schema_lock:
+            if not _schema_ready:
+                Base.metadata.create_all(bind=engine)
+                _schema_ready = True
+    # Production/staging schemas are created only by reviewed Alembic migrations.
     db = SessionLocal()
     try:
         yield db
