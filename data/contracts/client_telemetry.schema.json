@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://parsaint.group/schemas/petromind360/client-telemetry.schema.json",
+  "title": "PetroMind 360 Client Telemetry Record",
+  "description": "Normalized read-only observation. Customer data must remain in customer-approved storage; this schema contains no credentials.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["tenant_id", "site_id", "tag_id", "timestamp_utc", "value", "unit", "provenance", "source_id"],
+  "properties": {
+    "tenant_id": {"type": "string", "minLength": 1, "maxLength": 100},
+    "site_id": {"type": "string", "minLength": 1, "maxLength": 100},
+    "tag_id": {"type": "string", "minLength": 1, "maxLength": 200},
+    "timestamp_utc": {"type": "string", "format": "date-time"},
+    "source_timestamp": {"type": ["string", "null"], "maxLength": 100},
+    "value": {"type": "number"},
+    "unit": {"type": "string", "minLength": 1, "maxLength": 40},
+    "quality_flag": {"type": ["string", "null"], "maxLength": 80},
+    "source_id": {"type": "string", "minLength": 1, "maxLength": 120},
+    "record_id": {"type": ["string", "null"], "maxLength": 160},
+    "provenance": {"enum": ["synthetic", "public_real", "customer_real", "derived"]},
+    "dataset_version": {"type": ["string", "null"], "maxLength": 120},
+    "parent_dataset_ids": {"type": "array", "items": {"type": "string"}, "maxItems": 20},
+    "ingested_at_utc": {"type": ["string", "null"], "format": "date-time"}
+  }
+}
