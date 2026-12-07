@@ -169,3 +169,7 @@ app.include_router(_data_router)
 # Authenticated, tenant-scoped platform foundation APIs (OIDC in non-test environments).
 from app.platform.router import router as _platform_router
 app.include_router(_platform_router)
+
+# Read-only public-real Historian adapter and configurable multi-stage DVR APIs.
+from app.platform.integration_router import router as _integration_router
+app.include_router(_integration_router)
