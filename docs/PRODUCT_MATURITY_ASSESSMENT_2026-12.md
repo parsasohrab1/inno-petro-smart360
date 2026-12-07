@@ -196,3 +196,8 @@ The artifact is held in GitHub Actions storage and is not committed to the repos
 6. Run the new acquisition unit tests and the full CI; verify the latest CI conclusion before marking tests passed.
 
 The current maturity rating remains **M2**. TUM acquisition is now a verified data-foundation milestone, but production persistence, identity/RBAC, audit, DVR, historian integration, model lifecycle and site validation are not yet implemented and evidenced.
+
+
+### 10.3 CI verification
+
+CI run [47759391473](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47759391473) completed successfully after the acquisition tests were added. Compile checks, frontend JavaScript syntax check, full pytest suite, ETTh1 real-data benchmark training and model artifact upload all passed. The ETTh1 model artifact is [petromind360-ett-real-data-model](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47759391473/artifacts/16033417740) (3,033 bytes; retention through 2027-03-07). This benchmark remains transformer telemetry, not petrochemical site data. A later CI run on the documentation-only follow-up commit was still running at the time of this assessment.
