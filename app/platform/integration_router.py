@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from app.platform.auth import Principal, get_principal, require_roles, require_scope
 from app.platform.db import get_db
 from app.platform.dvr_advanced import validate_records
-from app.platform.historian_public import ETTh1PublicReader
+from app.platform.historian_public import ETTh1PublicReader, SyntheticSeedReader
 from app.platform.models import AuditEvent, Site, Telemetry
 
 router = APIRouter(prefix="/api/v1", tags=["historian-dvr-integration"])
@@ -69,6 +69,36 @@ def public_ett_historian_sample(
         "source_url": "https://github.com/zhouhaoyi/ETDataset",
         "license": "CC BY-ND 4.0; review upstream terms before downstream redistribution",
         "note": "Real measured transformer data for connector/DVR testing only; not a petrochemical plant Historian.",
+    }
+
+
+@router.get("/tenants/{tenant_id}/sites/{site_id}/historian/synthetic/seed")
+def synthetic_seed_historian_sample(
+    tenant_id: str,
+    site_id: str,
+    count: int = Query(default=72, ge=1, le=1000),
+    tags: str = Query(default="DIST-TEMP-101,DIST-PRESS-101,DIST-FLOW-101"),
+    principal: Principal = Depends(require_roles("data_engineer", "process_engineer", "site_admin")),
+    db: Session = Depends(get_db),
+):
+    """Read the prebuilt deterministic synthetic seed; source file is never modified."""
+    require_scope(principal, tenant_id, site_id)
+    _site_or_404(db, tenant_id, site_id)
+    tag_ids = [item.strip() for item in tags.split(",") if item.strip()]
+    try:
+        records = SyntheticSeedReader().read_snapshot(tag_ids, count=count)
+    except (ValueError, FileNotFoundError) as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    _audit(db, principal, tenant_id, site_id, "historian.synthetic_seed.read", {
+        "record_count": len(records), "tags": tag_ids, "source_id": "petromind360-seeded-synthetic-v1",
+    })
+    return {
+        "mode": "synthetic_seed",
+        "read_only": True,
+        "provenance": "synthetic",
+        "dataset": "PetroMind360 synthetic seed v1",
+        "records": records,
+        "note": "Prepared synthetic data with a labelled injected deviation; not measured plant data.",
     }
 
 
