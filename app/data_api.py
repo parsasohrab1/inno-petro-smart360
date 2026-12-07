@@ -51,8 +51,8 @@ DATASETS = [
         "path": "data/real/world/chemical_process/continuous_distillation/",
         "source": "https://doi.org/10.5281/zenodo.17628963",
         "license": "CC BY 4.0",
-        "status": "source_verified_acquisition_workflow_added",
-        "limitation": "Measured laboratory mini-plant data, not a commercial petrochemical plant historian. Binary archive is not yet present; 28 experiments/630 h on Zenodo record versus approximately 580 h in the paper.",
+        "status": "verified_actions_artifact",
+        "limitation": "Archive retrieval and checksum validation succeeded in GitHub Actions; the 75-file archive is held in the Actions artifact and is not yet materialized in the application runtime. Measured laboratory mini-plant data, not a commercial petrochemical plant historian. Zenodo describes 630 h while the paper reports approximately 580 h.",
     },
     {
         "id": "noboom_chemical_process",
