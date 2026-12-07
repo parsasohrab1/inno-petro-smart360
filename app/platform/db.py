@@ -9,6 +9,8 @@ class Base(DeclarativeBase):
     pass
 
 def database_url() -> str:
+    if os.getenv("APP_ENV", "").lower() == "test":
+        return os.getenv("TEST_DATABASE_URL", "sqlite:///./petromind360-platform-test.db")
     return os.getenv("DATABASE_URL", "sqlite:///./petromind360-platform.db")
 
 def build_engine(url: str | None = None):
