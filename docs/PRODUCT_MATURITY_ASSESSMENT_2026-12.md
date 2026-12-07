@@ -227,3 +227,15 @@ The PostgreSQL integration gate subsequently passed in CI run [47760218806](http
 ### 10.5 Historian simulator vertical slice
 
 A read-only HistorianReader contract and synthetic simulator were added. An authenticated site-scoped API emits synthetic temperature, pressure and flow samples; the samples can be passed through the implemented DVR and telemetry ingestion path. A test now covers the full simulator → DVR → tenant-scoped persistence flow. This proves the connector interface contract and application data path only; it is **not** a live OPC UA/Historian connection. Customer-specific OPC UA certificates, tag/node mapping and DMZ deployment remain open.
+
+
+### 10.6 Full CI verification after Historian simulator — 2026-12-07
+
+The latest code CI run [47760432548](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760432548) completed all steps successfully:
+- Python compile and frontend JavaScript syntax checks passed.
+- **22 pytest tests passed**.
+- PostgreSQL 16 Alembic migration passed.
+- PostgreSQL append-only audit trigger rejected both UPDATE and DELETE attempts.
+- ETTh1 real-data benchmark training and model artifact upload passed.
+
+This includes the new test of the synthetic Historian simulator → DVR → tenant-scoped telemetry persistence path. It validates the simulator and API contract, not a live plant Historian connector.
