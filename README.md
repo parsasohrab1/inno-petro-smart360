@@ -56,3 +56,8 @@ Important: these additions are an engineering foundation, not evidence that prod
 ## Platform foundation implementation
 
 The first tenant-scoped API slice is documented in [Platform Foundation Implementation](docs/PLATFORM_FOUNDATION_IMPLEMENTATION.md). It adds OIDC/JWKS authentication, role and tenant/site authorization, SQLAlchemy persistence, Alembic migrations, a first DVR validation/ingestion workflow and append-only PostgreSQL audit protection. This is an engineering increment; customer identity integration, a production database deployment, full industrial DVR and live Historian connectivity remain release gates.
+
+
+## Read-only Historian + advanced DVR
+
+Prepared datasets now include a deterministic synthetic process-style time series and the repository-pinned public-real ETTh1 benchmark. Both can be read through authenticated, tenant/site-scoped endpoints and passed through the advanced DVR gate. Provenance remains explicit (synthetic vs public_real vs customer_real). ETTh1 is transformer telemetry, not petrochemical process data. See [Historian + DVR integration](docs/HISTORIAN_DVR_INTEGRATION.md) for endpoints, tag-rule examples, data boundaries and production OT integration requirements.
