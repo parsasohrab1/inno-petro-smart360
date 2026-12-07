@@ -173,3 +173,26 @@ These are committed engineering foundations and safer acquisition logic. They do
 - [Telemetry JSON Schema](../data/contracts/client_telemetry.schema.json)
 - [Dataset manifest template](../data/contracts/client_dataset_manifest.template.json)
 - [Tag dictionary template](../data/contracts/client_tag_dictionary_template.csv)
+
+
+### 10.1 Verified dataset acquisition result — 2026-12-07
+
+The TUM acquisition workflow was repaired and rerun successfully:
+- Workflow run: [47759380645](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47759380645)
+- Acquisition job: success; download, checksum/safe extraction and artifact upload all succeeded.
+- GitHub Actions artifact: [tum-continuous-distillation-zenodo-17628963](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47759380645/artifacts/16033667048)
+- 75 files uploaded; artifact size 7,021,739 bytes; artifact SHA-256 digest: `56af08d158d1951c7c96fe79e2ad2ce2cf8005a08548fce22e7574d3f4c4efa9`.
+- Artifact retention expiry: 2027-03-07.
+
+The artifact is held in GitHub Actions storage and is not committed to the repository. Download it and preserve the embedded `acquisition_manifest.json` before proceeding to schema inventory and model training. The acquisition success proves source archive retrieval and integrity checks; it does not prove that the dataset has been normalized, inspected for all anomalies or used to train a validated anomaly model.
+
+### 10.2 Revised next gates
+
+1. Download the verified artifact; retain its manifest and source archive.
+2. Build dataset inventory: file formats, experiment IDs, operating modes, tags, units, sampling, missingness and anomaly annotations.
+3. Add a preprocessing pipeline with experiment-level train/validation/test splits.
+4. Train and compare anomaly baselines; report event-level metrics and false alarms per hour.
+5. Wire operational platform services described in `docs/PRODUCTION_PLATFORM_BLUEPRINT.md`.
+6. Run the new acquisition unit tests and the full CI; verify the latest CI conclusion before marking tests passed.
+
+The current maturity rating remains **M2**. TUM acquisition is now a verified data-foundation milestone, but production persistence, identity/RBAC, audit, DVR, historian integration, model lifecycle and site validation are not yet implemented and evidenced.
