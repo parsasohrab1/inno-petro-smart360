@@ -2,6 +2,11 @@ name: Acquire TUM continuous distillation dataset
 
 on:
   workflow_dispatch:
+    inputs:
+      expected_filename:
+        description: "Optional exact Zenodo ZIP key; leave blank for unambiguous auto-discovery"
+        required: false
+        type: string
   push:
     paths:
       - "data/scripts/download_continuous_distillation.py"
@@ -10,18 +15,24 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: tum-continuous-distillation-acquisition
+  cancel-in-progress: false
+
 jobs:
   acquire:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Download, checksum and extract source dataset
+      - name: Download, verify and safely extract source dataset
+        env:
+          PETROMIND_TUM_FILENAME: ${{ inputs.expected_filename }}
         run: python data/scripts/download_continuous_distillation.py
-      - name: Upload source archive and extracted data
+      - name: Upload source archive, extracted data and provenance manifest
         uses: actions/upload-artifact@v4
         with:
           name: tum-continuous-distillation-zenodo-17628963
