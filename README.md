@@ -44,3 +44,10 @@ ETTh1 داده واقعی تجهیزات پتروشیمی نیست؛ صرفاً 
 
 ## تست
 `pytest -q`
+
+
+## Engineering baseline added (2026-12-07)
+
+The repository now includes a production-platform blueprint, customer data onboarding pack, tenant/site telemetry contract, customer dataset manifest and tag-dictionary templates, and a production-like PostgreSQL deployment profile. The TUM acquisition script now discovers the ZIP file and checksum from live Zenodo metadata, verifies the source checksum and archive paths, writes a provenance manifest with SHA-256, and publishes the extracted dataset atomically. Unit tests cover archive selection, checksum validation and path traversal.
+
+Important: these additions are an engineering foundation, not evidence that production authentication/RBAC, PostgreSQL runtime persistence, live historian connectivity, site-calibrated models or customer acceptance have already been implemented. The product remains advisory/read-only. Run CI and the acquisition workflow and review their artifacts before changing the maturity rating.
