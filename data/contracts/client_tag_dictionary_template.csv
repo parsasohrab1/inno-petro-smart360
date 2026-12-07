@@ -1,0 +1,2 @@
+tag_id,description,unit,data_type,equipment_id,process_area,min_valid,max_valid,expected_interval_seconds,timezone,criticality,source_system,quality_flag_semantics,owner_approval_ref
+EXAMPLE-TAG-001,Example only,degC,float,EXAMPLE-EQUIP,EXAMPLE-AREA,0,250,10,UTC,medium,Historian,0=good;1=uncertain;2=bad,EXAMPLE-APPROVAL
