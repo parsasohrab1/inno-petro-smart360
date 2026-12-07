@@ -165,3 +165,7 @@ def frontend_shell():
 # Public data provenance and trained benchmark status APIs
 from app.data_api import router as _data_router
 app.include_router(_data_router)
+
+# Authenticated, tenant-scoped platform foundation APIs (OIDC in non-test environments).
+from app.platform.router import router as _platform_router
+app.include_router(_platform_router)
