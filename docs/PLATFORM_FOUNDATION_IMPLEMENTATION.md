@@ -72,3 +72,8 @@ This validates the first technical vertical slice, not a production deployment o
 A read-only `HistorianReader` protocol and `SyntheticHistorianSimulator` have been added in `app/platform/historian.py`. The authenticated endpoint `GET /api/v1/tenants/{tenant_id}/sites/{site_id}/historian/simulator/sample` emits clearly labelled synthetic temperature, pressure and flow observations. Its output can be submitted to the existing DVR/ingestion endpoint. The simulator has no OT connection and exposes no write operation.
 
 A real OPC UA / PI / other historian adapter remains a separate deployment task: implement the same read-only interface inside the approved customer DMZ/edge zone, configure certificate-based security and node/tag mapping, and run integration tests against the customer's approved test endpoint. Do not expose an OT endpoint directly to the public internet.
+
+
+## Latest end-to-end CI after simulator addition
+
+Run [47760432548](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760432548) completed successfully with **22 pytest tests passed**, PostgreSQL 16 migration success, append-only audit trigger success, ETTh1 benchmark training and model artifact upload. The suite includes the synthetic Historian simulator → DVR → tenant-scoped persistence path. This is not a live OT/Historian connection.
