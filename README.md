@@ -51,3 +51,8 @@ ETTh1 داده واقعی تجهیزات پتروشیمی نیست؛ صرفاً 
 The repository now includes a production-platform blueprint, customer data onboarding pack, tenant/site telemetry contract, customer dataset manifest and tag-dictionary templates, and a production-like PostgreSQL deployment profile. The TUM acquisition script now discovers the ZIP file and checksum from live Zenodo metadata, verifies the source checksum and archive paths, writes a provenance manifest with SHA-256, and publishes the extracted dataset atomically. Unit tests cover archive selection, checksum validation and path traversal.
 
 Important: these additions are an engineering foundation, not evidence that production authentication/RBAC, PostgreSQL runtime persistence, live historian connectivity, site-calibrated models or customer acceptance have already been implemented. The product remains advisory/read-only. Run CI and the acquisition workflow and review their artifacts before changing the maturity rating.
+
+
+## Platform foundation implementation
+
+The first tenant-scoped API slice is documented in [Platform Foundation Implementation](docs/PLATFORM_FOUNDATION_IMPLEMENTATION.md). It adds OIDC/JWKS authentication, role and tenant/site authorization, SQLAlchemy persistence, Alembic migrations, a first DVR validation/ingestion workflow and append-only PostgreSQL audit protection. This is an engineering increment; customer identity integration, a production database deployment, full industrial DVR and live Historian connectivity remain release gates.
