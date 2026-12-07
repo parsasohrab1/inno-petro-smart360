@@ -65,3 +65,10 @@ GitHub Actions run [47760218806](https://github.com/parsasohrab1/inno-ppt-petrom
 - ETTh1 benchmark training and artifact upload passed. Artifact: [petromind360-ett-real-data-model](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760218806/artifacts/16032968843).
 
 This validates the first technical vertical slice, not a production deployment or M5 release. Customer IdP integration, site-specific DVR, Historian adapter, model lifecycle and customer validation remain open.
+
+
+## Read-only Historian contract and simulator
+
+A read-only `HistorianReader` protocol and `SyntheticHistorianSimulator` have been added in `app/platform/historian.py`. The authenticated endpoint `GET /api/v1/tenants/{tenant_id}/sites/{site_id}/historian/simulator/sample` emits clearly labelled synthetic temperature, pressure and flow observations. Its output can be submitted to the existing DVR/ingestion endpoint. The simulator has no OT connection and exposes no write operation.
+
+A real OPC UA / PI / other historian adapter remains a separate deployment task: implement the same read-only interface inside the approved customer DMZ/edge zone, configure certificate-based security and node/tag mapping, and run integration tests against the customer's approved test endpoint. Do not expose an OT endpoint directly to the public internet.
