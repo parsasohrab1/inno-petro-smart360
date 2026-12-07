@@ -222,3 +222,8 @@ CI run [47760020120](https://github.com/parsasohrab1/inno-ppt-petromind360/actio
 **Maturity remains M2 / advancing toward M3.** This implementation does not yet include a configured customer IdP, production deployment, complete tag-specific DVR, Historian/OPC UA connector, model registry, drift monitoring, customer data or site validation. It is not M5.
 
 The PostgreSQL integration gate subsequently passed in CI run [47760218806](https://github.com/parsasohrab1/inno-ppt-petromind360/actions/runs/47760218806): the initial Alembic migration applied successfully to PostgreSQL 16, and the smoke test confirmed both UPDATE and DELETE attempts against `audit_events` are rejected by the database trigger. The same run passed pytest (including the check that test identity headers cannot authenticate when `APP_ENV=production`). The ETTh1 benchmark step was still running when this note was written; do not infer its final status from the completed earlier run.
+
+
+### 10.5 Historian simulator vertical slice
+
+A read-only HistorianReader contract and synthetic simulator were added. An authenticated site-scoped API emits synthetic temperature, pressure and flow samples; the samples can be passed through the implemented DVR and telemetry ingestion path. A test now covers the full simulator → DVR → tenant-scoped persistence flow. This proves the connector interface contract and application data path only; it is **not** a live OPC UA/Historian connection. Customer-specific OPC UA certificates, tag/node mapping and DMZ deployment remain open.
