@@ -73,3 +73,10 @@ def test_ingestion_persists_only_valid_rows_and_writes_audit():
         headers=headers("auditor", ["auditor"], [tenant]))
     assert audit.status_code == 200
     assert any(event["action"] == "telemetry.ingest" for event in audit.json()["events"])
+
+
+def test_test_identity_headers_are_disabled_outside_test_environment(monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    response = client.get("/api/v1/tenants/tenant-x/audit",
+        headers=headers("forged-admin", ["platform_admin"]))
+    assert response.status_code == 401
