@@ -1,0 +1,28 @@
+{
+  "dataset_id": "CLIENT-SITE-DATASET-001",
+  "tenant_id": "REPLACE_WITH_APPROVED_TENANT_ID",
+  "site_id": "REPLACE_WITH_APPROVED_SITE_ID",
+  "provenance": "customer_real",
+  "owner_approval_reference": "REQUIRED_APPROVAL_REFERENCE",
+  "purpose": ["PetroMonitor advisory validation"],
+  "source_system": "Historian/LIMS/CMMS",
+  "source_version": "RECORD_EXPORT_VERSION",
+  "retrieved_at_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "file": {
+    "name": "REDACTED_OR_INTERNAL_FILENAME",
+    "size_bytes": 0,
+    "sha256": "COMPUTE_SHA256",
+    "media_type": "text/csv"
+  },
+  "timezone": "IANA_TIMEZONE",
+  "timestamp_policy": "Original timezone retained; normalized timestamps stored as UTC",
+  "units_policy": "Mapped only against approved tag dictionary",
+  "license_or_data_rights": "Defined in signed data-use agreement",
+  "retention_policy": "Defined by customer contract",
+  "storage_location": "Customer-approved encrypted storage; not Git",
+  "access_classification": "Customer-defined",
+  "approved_users_or_roles": [],
+  "cross_client_reuse": false,
+  "model_training_permission": false,
+  "notes": "Template only. Do not populate with secrets or commit customer data."
+}
