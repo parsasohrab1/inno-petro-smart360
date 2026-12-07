@@ -149,3 +149,27 @@ Do not attempt to mature all nine modules simultaneously. Recommended sequence:
 - [ ] Authentication/RBAC/site isolation tested.
 - [ ] Read-only gateway integration reviewed by site IT/OT.
 - [ ] Site-specific independent validation and pilot report completed.
+
+## 10. Engineering update — 2026-12-07
+
+The following repository artifacts have now been added:
+- `docs/PRODUCTION_PLATFORM_BLUEPRINT.md`: target architecture, security boundary, M5 release gate and M6 site-pilot gate.
+- `docs/CLIENT_DATA_ONBOARDING.md`: client authorization, intake, data-quality, calibration and acceptance workflow.
+- `data/contracts/client_telemetry.schema.json`, `client_dataset_manifest.template.json`, and `client_tag_dictionary_template.csv`: versionable data contracts and client intake templates.
+- `infrastructure/docker-compose.production.yml` and `.env.production.example`: PostgreSQL-backed deployment profile template with secret injection placeholders and isolated private network.
+- TUM acquisition downloader hardened to discover current Zenodo ZIP key/checksum dynamically, retry downloads, verify byte size/checksum, safely extract, create a SHA-256 provenance manifest and atomically publish the dataset.
+- `tests/test_tum_acquisition.py`: tests for archive selection, checksum verification and path-traversal rejection.
+
+### What this update does and does not prove
+
+These are committed engineering foundations and safer acquisition logic. They do **not** by themselves provide a running production database, production OIDC/RBAC enforcement, immutable audit service, operational DVR service, live Historian connector, model registry, site-calibrated twin or customer pilot evidence. The production Compose file is a deployment template and must not be interpreted as a validated production deployment.
+
+**Maturity rating remains M2 until runtime implementation and CI evidence exist.** The next implementation sprint must wire the data contracts and platform blueprint into tested services: PostgreSQL migrations and tenant-scoped persistence; OIDC token verification and RBAC enforcement; append-only audit events; DVR/quarantine APIs; read-only OPC UA/DMZ historian adapter with simulator tests; model registry/promotion/rollback; and end-to-end multi-tenant security tests. M5 cannot be declared until the release acceptance criteria in the platform blueprint are evidenced. M6 remains per-customer and requires authorized site data plus independent validation.
+
+### New customer intake links
+
+- [Production platform blueprint](PRODUCTION_PLATFORM_BLUEPRINT.md)
+- [Client data onboarding pack](CLIENT_DATA_ONBOARDING.md)
+- [Telemetry JSON Schema](../data/contracts/client_telemetry.schema.json)
+- [Dataset manifest template](../data/contracts/client_dataset_manifest.template.json)
+- [Tag dictionary template](../data/contracts/client_tag_dictionary_template.csv)
